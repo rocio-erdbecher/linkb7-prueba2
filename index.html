@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tern Bikes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      background: #9efcb4;
+      color: #070707;
+    }
+
+    /* ─── GRILLA 12 COLUMNAS ─── */
+    /*
+      Col width: 1fr cada una
+      Gap: 24px entre columnas
+      Padding lateral (col 1 y 12): ~60px = margen externo
+    */
+    :root {
+      --col-gap: 24px;
+      --outer-margin: 60px;
+    }
+
+    /* Grid completo (12 cols) — usado por navbar y hero */
+    .grid-full {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+    }
+
+    /* Contenido centrado en cols 2–11 (10 cols del medio) */
+    .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+    }
+
+    .col-2-11 {
+      grid-column: 2 / 12;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+      align-items: center;
+    }
+
+    .nav-logo {
+      grid-column: 1 / 2;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo img {
+      height: 16px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      grid-column: 4 / 13;
+      display: flex;
+      justify-content: flex-end;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 16px;
+      font-weight: 500;
+      color: #070707;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.6;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 640px;
+      overflow: hidden;
+      background: #9efcb4;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+      align-items: center;
+      padding-top: 0;
+      margin-top: -80px;
+    }
+
+    .hero-text {
+      grid-column: 1 / 7;
+    }
+
+    .hero-title {
+      font-size: clamp(48px, 5.6vw, 80px);
+      font-weight: 600;
+      color: #070707;
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .hero-line2 {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title em::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 100%;
+      height: 7px;
+      background: #61FF85;
+      border-radius: 3px;
+    }
+
+    /* ─── SECCIÓN 2: HECHA PARA TU RUTINA ─── */
+    .section-rutina {
+      background: #f5f5f5;
+      padding: 100px 0;
+    }
+
+    .section-rutina .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+      align-items: center;
+    }
+
+    .rutina-text {
+      grid-column: 2 / 7;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .rutina-text h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #070707;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .rutina-text p {
+      font-size: 16px;
+      font-weight: 400;
+      color: #070707;
+      line-height: 1.6;
+      max-width: 380px;
+    }
+
+    .rutina-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .rutina-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #070707;
+    }
+
+    .rutina-bullets li::before {
+      content: '';
+      display: block;
+      width: 26px;
+      height: 10px;
+      background: #61FF85;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .rutina-image {
+      grid-column: 7 / 12;
+    }
+
+    .rutina-image img {
+      width: 100%;
+      aspect-ratio: 5 / 3;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 16px;
+      transform: scaleX(-1);
+      box-shadow: 4px 6px 0px 0px #070707;
+    }
+
+    /* ─── SECCIÓN 3: CARACTERÍSTICAS ─── */
+    .section-caracteristicas {
+      background: #61FF85;
+      padding: 80px 0;
+    }
+
+    .section-caracteristicas .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+    }
+
+    .cards-wrapper {
+      grid-column: 2 / 12;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feat-card {
+      background: #f5f5f5;
+      border-radius: 16px;
+      border: 2px solid #070707;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .feat-card img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .feat-card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feat-card-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: #070707;
+    }
+
+    .feat-card-label {
+      font-size: 14px;
+      font-weight: 400;
+      color: #070707;
+    }
+
+    /* ─── SECCIÓN 4: LO QUE LA HACE DIFERENTE ─── */
+    .section-diferente {
+      background: #f5f5f5;
+      padding: 60px 0 80px;
+    }
+
+    .section-diferente .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+      row-gap: 36px;
+    }
+
+    .diferente-title-wrap {
+      grid-column: 2 / 12;
+      text-align: center;
+    }
+
+    .diferente-title {
+      font-size: 32px;
+      font-weight: 600;
+      color: #070707;
+      letter-spacing: -0.5px;
+    }
+
+    .diferente-title em {
+      font-style: italic;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .diferente-title em::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 3px;
+      background: #61FF85;
+      border-radius: 2px;
+    }
+
+    /* Layout: cols 2–11, bici ocupa todo, labels encima */
+    .diferente-layout {
+      grid-column: 2 / 12;
+      position: relative;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .diferente-bici {
+      position: relative;
+      width: 62%;
+      margin: 0 auto;
+    }
+
+    .diferente-bici::after {
+      content: '';
+      position: absolute;
+      bottom: 3%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48%;
+      height: 10%;
+      background: #61FF85;
+      border-radius: 14px;
+      z-index: 0;
+    }
+
+    .bici-img {
+      display: block;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cada hotspot: rectangulito posicionado sobre la imagen */
+    .diag-hotspot {
+      position: absolute;
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .diag-hotspot .diag-pill {
+      width: 26px;
+      height: 10px;
+      background: #61FF85;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    /* Popup: línea + texto, oculto por defecto */
+    .diag-popup {
+      position: absolute;
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .diag-popup .diag-line {
+      height: 2px;
+      width: 0;
+      background: #61FF85;
+      transition: width 0.35s ease;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .diag-popup .diag-popup-text {
+      opacity: 0;
+      transition: opacity 0.25s ease 0.3s;
+      padding: 0 8px;
+    }
+
+    .diag-popup .diag-popup-text strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #070707;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .diag-popup .diag-popup-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: #444;
+      line-height: 1.4;
+      white-space: normal;
+      max-width: 140px;
+    }
+
+    /* Cuando está activo */
+    .diag-hotspot.active .diag-pill {
+      width: 36px;
+    }
+
+    .diag-hotspot.active .diag-popup .diag-popup-text {
+      opacity: 1;
+    }
+
+    /* Variante: popup hacia la izquierda */
+    .diag-popup.left {
+      flex-direction: row-reverse;
+      right: 100%;
+      top: 0;
+      margin-right: 4px;
+    }
+
+    .diag-popup.left .diag-popup-text {
+      text-align: right;
+    }
+
+    /* Variante: popup hacia la derecha */
+    .diag-popup.right {
+      flex-direction: row;
+      left: 100%;
+      top: 0;
+      margin-left: 4px;
+    }
+
+    /* ─── SECCIÓN 5: TU CIUDAD SIN LÍMITES ─── */
+    .section-ciudad {
+      background: #ffffff;
+      padding: 80px 0 100px;
+    }
+
+    .section-ciudad .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+    }
+
+    .ciudad-inner {
+      grid-column: 2 / 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .ciudad-title {
+      font-size: 36px;
+      font-weight: 600;
+      color: #070707;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .ciudad-title em {
+      font-style: italic;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .ciudad-title em::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 3px;
+      background: #61FF85;
+      border-radius: 2px;
+    }
+
+    .ciudad-photos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .ciudad-photo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ciudad-photo-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
+      border: 2.5px solid #61FF85;
+      display: block;
+    }
+
+    .ciudad-photo-item span {
+      font-size: 14px;
+      font-weight: 400;
+      color: #070707;
+      text-align: center;
+    }
+
+    /* ─── SECCIÓN 6: DISPLAY / BANNER ─── */
+    .section-display {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      overflow: hidden;
+    }
+
+    .section-display .display-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Degradado verde sobre la imagen */
+    .section-display::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, #3dbd5e 0%, #61FF85 60%, rgba(97,255,133,0.55) 100%);
+      z-index: 1;
+    }
+
+    .display-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+      min-height: 260px;
+      align-items: center;
+    }
+
+    .display-text {
+      grid-column: 2 / 8;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .display-text h2 {
+      font-size: 36px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .display-text h2 em {
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .display-underline {
+      width: 72px;
+      height: 3px;
+      background: #61FF85;
+      border-radius: 2px;
+    }
+
+    /* ─── SECCIÓN 7: POTENCIÁ TUS RECORRIDOS (CARRUSEL) ─── */
+    .section-accesorios {
+      background: #ffffff;
+      padding: 80px 0 100px;
+    }
+
+    .section-accesorios .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+    }
+
+    .accesorios-inner {
+      grid-column: 2 / 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .accesorios-title {
+      font-size: 36px;
+      font-weight: 600;
+      color: #070707;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .accesorios-title em {
+      font-style: italic;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .accesorios-title em::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 3px;
+      background: #61FF85;
+      border-radius: 2px;
+    }
+
+    /* Carrusel */
+    .carousel-wrapper {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      transition: transform 0.4s ease;
+    }
+
+    .carousel-slide {
+      flex: 0 0 calc((100% - 32px) / 3);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Dots */
+    .carousel-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-dot {
+      width: 28px;
+      height: 14px;
+      border-radius: 7px;
+      border: 2px solid #070707;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      background: #070707;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #141414;
+      padding: 64px 0 48px;
+    }
+
+    footer .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--col-gap);
+      padding-left: var(--outer-margin);
+      padding-right: var(--outer-margin);
+    }
+
+    .footer-inner {
+      grid-column: 2 / 12;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Columna 1: logo + tagline + redes */
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-logo img {
+      height: 22px;
+      width: auto;
+      /* invertir a blanco */
+      filter: invert(1);
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      font-weight: 400;
+      color: #cccccc;
+      line-height: 1.6;
+      max-width: 240px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .footer-socials a:hover { opacity: 0.6; }
+
+    .footer-socials svg {
+      width: 15px;
+      height: 15px;
+      fill: #ffffff;
+    }
+
+    /* Columnas 2 y 3: Menú y Contacto */
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-col-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: #61FF85;
+      font-style: italic;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #cccccc;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: #ffffff; }
+
+    .footer-contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-contact-info p {
+      font-size: 14px;
+      font-weight: 400;
+      color: #cccccc;
+      line-height: 1.5;
+    }
+
+    .footer-contact-info p strong {
+      font-weight: 600;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="img/logo_navbar.png" alt="Tern" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#acerca">Acerca de</a></li>
+        <li><a href="#caracteristicas">Características</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#accesorios">Accesorios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <img
+      class="hero-bg"
+      src="img/ChatGPT_Image_22_jun_2026__00_46_59.png"
+      alt="Tern folding bike in the city"
+    />
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          La bici que va,<br>
+          <span class="hero-line2">donde <em>vos vas</em>.</span>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: HECHA PARA TU RUTINA -->
+  <section class="section-rutina" id="acerca">
+    <div class="grid-inner">
+      <div class="rutina-text">
+        <h2>Hecha para tu rutina</h2>
+        <p>Compacta, versátil y lista para acompañarte en cada momento. Lorem ipsum doler sit amet hola como está.</p>
+        <ul class="rutina-bullets">
+          <li>Menos tiempo perdido en cada recorrido.</li>
+          <li>Más libertad para moverte a tu manera.</li>
+        </ul>
+      </div>
+      <div class="rutina-image">
+        <img src="img/ChatGPT_Image_25_jun_2026__01_13_08.png" alt="Mujer andando en bici Tern por la ciudad" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: CARACTERÍSTICAS -->
+  <section class="section-caracteristicas" id="caracteristicas">
+    <div class="grid-inner">
+      <div class="cards-wrapper">
+
+        <div class="feat-card">
+          <img src="img/icono_liviano.png" alt="Liviano" />
+          <div class="feat-card-info">
+            <span class="feat-card-value">12,1 kg</span>
+            <span class="feat-card-label">Fácil de transportar</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <img src="img/icono_liviano.png" alt="Liviano" />
+          <div class="feat-card-info">
+            <span class="feat-card-value">12,1 kg</span>
+            <span class="feat-card-label">Fácil de transportar</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <img src="img/icono_medida.png" alt="Medidas" />
+          <div class="feat-card-info">
+            <span class="feat-card-value">39,5 × 80 × 73 cm</span>
+            <span class="feat-card-label">Compacta al guardar</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <img src="img/icono_tiempo.png" alt="Tiempo" />
+          <div class="feat-card-info">
+            <span class="feat-card-value">10 segundos</span>
+            <span class="feat-card-label">Plegado rápido y práctico</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN 4: LO QUE LA HACE DIFERENTE -->
+  <section class="section-diferente" id="beneficios">
+    <div class="grid-inner">
+
+      <div class="diferente-title-wrap">
+        <h2 class="diferente-title">Lo que la hace <em>diferente</em></h2>
+      </div>
+
+      <div class="diferente-layout">
+        <div class="diferente-bici">
+          <img class="bici-img" src="img/bici_desplegable.png" alt="Tern Link E8 desplegada" />
+
+          <!-- Hotspot: Junta de cuadro (izquierda, ~45% top, 30% left) -->
+          <div class="diag-hotspot" style="top:47%; left:28%;" onclick="toggleHotspot(this)">
+            <div class="diag-pill"></div>
+            <div class="diag-popup left">
+              <div class="diag-line"></div>
+              <div class="diag-popup-text">
+                <strong>Junta de cuadro FBL 2</strong>
+                <span>Plegado suave, preciso y de alta resistencia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotspot: Cierre Magentix (izquierda, ~65% top, 22% left) -->
+          <div class="diag-hotspot" style="top:65%; left:22%;" onclick="toggleHotspot(this)">
+            <div class="diag-pill"></div>
+            <div class="diag-popup left">
+              <div class="diag-line"></div>
+              <div class="diag-popup-text">
+                <strong>Cierre Magentix 2.0</strong>
+                <span>Fijación magnética en las ruedas al plegarla</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotspot: Manubrio Q-LOCK (derecha, ~10% top, 68% left) -->
+          <div class="diag-hotspot" style="top:10%; left:68%;" onclick="toggleHotspot(this)">
+            <div class="diag-pill"></div>
+            <div class="diag-popup right">
+              <div class="diag-line"></div>
+              <div class="diag-popup-text">
+                <strong>Manubrio Q-LOCK</strong>
+                <span>Bloqueo automático de manubrio con máxima firmeza</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotspot: Cambios Shimano (derecha, ~58% top, 65% left) -->
+          <div class="diag-hotspot" style="top:58%; left:65%;" onclick="toggleHotspot(this)">
+            <div class="diag-pill"></div>
+            <div class="diag-popup right">
+              <div class="diag-line"></div>
+              <div class="diag-popup-text">
+                <strong>Cambios Shimano</strong>
+                <span>Transmisión de 7 velocidades para un ritmo fluido</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleHotspot(el) {
+      const allHotspots = document.querySelectorAll('.diag-hotspot');
+      allHotspots.forEach(h => {
+        if (h !== el) {
+          h.classList.remove('active');
+          h.querySelector('.diag-line').style.width = '0px';
+        }
+      });
+
+      const isOpening = !el.classList.contains('active');
+      el.classList.toggle('active');
+
+      const line = el.querySelector('.diag-line');
+
+      if (isOpening) {
+        // Usar el layout container (cols 2-11) como referencia de bordes
+        const layout = el.closest('.diferente-layout');
+        const layoutRect = layout.getBoundingClientRect();
+        const pill = el.querySelector('.diag-pill');
+        const pillRect = pill.getBoundingClientRect();
+        const popup = el.querySelector('.diag-popup');
+
+        let lineWidth;
+        if (popup.classList.contains('left')) {
+          // línea va a la izquierda: desde el lado izquierdo del pill hasta el borde izq del layout
+          lineWidth = pillRect.left - layoutRect.left;
+        } else {
+          // línea va a la derecha: desde el lado derecho del pill hasta el borde der del layout
+          lineWidth = layoutRect.right - pillRect.right;
+        }
+
+        line.style.width = Math.max(lineWidth, 20) + 'px';
+      } else {
+        line.style.width = '0px';
+      }
+    }
+  </script>
+
+
+  <!-- SECCIÓN 5: TU CIUDAD SIN LÍMITES -->
+  <section class="section-ciudad" id="accesorios">
+    <div class="grid-inner">
+      <div class="ciudad-inner">
+
+        <h2 class="ciudad-title">Tu ciudad, <em>sin límites</em></h2>
+
+        <div class="ciudad-photos">
+
+          <div class="ciudad-photo-item">
+            <img src="img/bici-subte.png" alt="En el subte" />
+            <span>En el subte</span>
+          </div>
+
+          <div class="ciudad-photo-item">
+            <img src="img/bici-perro.png" alt="Con tus mascotas" />
+            <span>Con tus mascotas</span>
+          </div>
+
+          <div class="ciudad-photo-item">
+            <img src="img/bici-ciudad.png" alt="Llevando a tus hijos" />
+            <span>Llevando a tus hijos</span>
+          </div>
+
+          <div class="ciudad-photo-item">
+            <img src="img/bici-trabajo.png" alt="Yendo al trabajo" />
+            <span>Yendo al trabajo</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN 6: DISPLAY BANNER -->
+  <section class="section-display">
+    <img class="display-bg" src="img/fondo_display.jpg" alt="Ciclistas en la ciudad" />
+    <div class="display-content">
+      <div class="display-text">
+        <h2>Con vos en cada recorrido,<br><em>todo el día</em></h2>
+        <div class="display-underline"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN 7: POTENCIÁ TUS RECORRIDOS -->
+  <section class="section-accesorios" id="accesorios2">
+    <div class="grid-inner">
+      <div class="accesorios-inner">
+
+        <h2 class="accesorios-title"><em>Potenciá</em> tus recorridos</h2>
+
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide">
+              <img src="img/bici-rack.png" alt="Rack trasero" />
+            </div>
+            <div class="carousel-slide">
+              <img src="img/bici-basket.png" alt="Canasto delantero" />
+            </div>
+            <div class="carousel-slide">
+              <img src="img/bici-subte.png" alt="En el subte" />
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-dots">
+          <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+          <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+          <button class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const track = document.getElementById('carouselTrack');
+      const dots = document.querySelectorAll('.carousel-dot');
+      let current = 0;
+
+      function goTo(index) {
+        const slides = track.querySelectorAll('.carousel-slide');
+        const slideWidth = slides[0].offsetWidth + 16; // width + gap
+        track.style.transform = 'translateX(-' + (slideWidth * index) + 'px)';
+        dots.forEach(d => d.classList.remove('active'));
+        dots[index].classList.add('active');
+        current = index;
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => goTo(parseInt(dot.dataset.index)));
+      });
+    })();
+  </script>
+
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="grid-inner">
+      <div class="footer-inner">
+
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <img src="img/logo_navbar.png" alt="Tern" />
+          </a>
+          <p class="footer-tagline">Bicicletas bien hechas que te abren las puertas del día y del mundo.</p>
+          <div class="footer-socials">
+            <!-- X / Twitter -->
+            <a href="#" aria-label="X">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L2.182 2.25h6.953l4.256 5.626 5.853-5.626Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Menú -->
+        <div class="footer-col">
+          <span class="footer-col-title">Menú</span>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#caracteristicas">Características</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#acerca">Usos</a></li>
+            <li><a href="#accesorios">Accesorios</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Contacto -->
+        <div class="footer-col">
+          <span class="footer-col-title">Contacto</span>
+          <div class="footer-contact-info">
+            <p><strong>Téléfono:</strong> +54 11 1234 5678</p>
+            <p><strong>Email:</strong> info@ternbicycles.com</p>
+            <p>Buenos Aires, Argentina</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
